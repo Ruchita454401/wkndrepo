@@ -8,6 +8,21 @@
 function getFullName(firstname, lastname) {
   return `${firstname} ${lastname}`.trim();
 }
+
+/**
+ * Custom submit function
+ * @param {scope} globals
+ */
+function submitFormArrayToString(globals) {
+  const data = globals.functions.exportData();
+  Object.keys(data).forEach((key) => {
+    if (Array.isArray(data[key])) {
+      data[key] = data[key].join(',');
+    }
+  });
+  globals.functions.submitForm(data, true, 'application/json');
+}
+
 /**
  * Calculate the number of days between two dates.
  * @param {*} endDate
